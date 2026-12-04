@@ -1,10 +1,12 @@
 <?php
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\StudentController;
 
+// Home route
 Route::get('/', function () {
     if (Auth::check()) {
         return redirect()->route('courses.index');
@@ -31,11 +33,21 @@ Route::middleware('guest')->group(function () {
 // Protected routes
 Route::middleware('auth')->group(function () {
 
-    Route::resource('courses', CourseController::class);
-
-    Route::resource('students', StudentController::class);
-
+    // Logout route
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    // Course search route
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
+    // Course resource routes
+    Route::resource('courses', CourseController::class);
+
+    Route::get('/students/data', [StudentController::class, 'data'])
+    ->name('students.data');
+
+    // Student resource routes
+    Route::resource('students', StudentController::class);
 
 });
