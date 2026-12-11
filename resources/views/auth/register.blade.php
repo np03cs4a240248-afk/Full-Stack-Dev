@@ -1,78 +1,148 @@
+<x-layouts.app title="Register">
 
-<x-layouts.app>
+    <div class="flex items-center justify-center py-8 sm:py-12">
 
-    <div class="auth-container">
-        <div class="auth-card">
+        <div class="w-full max-w-md bg-white border border-gray-200 rounded-xl shadow-sm p-6 sm:p-8">
 
-            <h1>Create an account</h1>
-            <p class="auth-subtitle">
-                Join the Training Institute today
-            </p>
+            <!-- Page Heading -->
+            <div class="text-center mb-6">
 
+                <h1 class="text-3xl font-bold text-gray-900">
+                    Create an account
+                </h1>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Register to manage your courses and students
+                </p>
+
+            </div>
+
+            <!-- Validation Errors -->
             @if ($errors->any())
-                <ul class="auth-errors">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+
+                <div class="bg-red-50 border border-red-200 rounded-md p-4 mb-6">
+
+                    <ul class="list-disc list-inside text-sm text-red-600 space-y-1">
+
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+
+                    </ul>
+
+                </div>
+
             @endif
 
-            <form method="POST" action="{{ url('/register') }}">
+            <!-- Registration Form -->
+            <form method="POST"
+                  action="{{ url('/register') }}"
+                  class="space-y-4">
 
                 @csrf
 
-                <div class="auth-group">
-                    <label for="name">Full Name</label>
-                    <input type="text"
-                           id="name"
-                           name="name"
-                           placeholder="Enter your name"
-                           value="{{ old('name') }}"
-                           required>
+                <!-- Full Name -->
+                <div>
+
+                    <label for="name"
+                           class="block text-sm font-medium text-gray-700 mb-2">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        value="{{ old('name') }}"
+                        class="block w-full bg-white border border-gray-300 rounded-md px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                        required
+                    >
+
                 </div>
 
-                <div class="auth-group">
-                    <label for="email">Email Address</label>
-                    <input type="email"
-                           id="email"
-                           name="email"
-                           placeholder="Enter your email"
-                           value="{{ old('email') }}"
-                           required>
+                <!-- Email Address -->
+                <div>
+
+                    <label for="email"
+                           class="block text-sm font-medium text-gray-700 mb-2">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        value="{{ old('email') }}"
+                        class="block w-full bg-white border border-gray-300 rounded-md px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                        required
+                    >
+
                 </div>
 
-                <div class="auth-group">
-                    <label for="password">Password</label>
-                    <input type="password"
-                           id="password"
-                           name="password"
-                           placeholder="Enter your password"
-                           required>
+                <!-- Password -->
+                <div>
+
+                    <label for="password"
+                           class="block text-sm font-medium text-gray-700 mb-2">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        class="block w-full bg-white border border-gray-300 rounded-md px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                        required
+                    >
+
                 </div>
 
-                <div class="auth-group">
-                    <label for="password_confirmation">
+                <!-- Confirm Password -->
+                <div>
+
+                    <label for="password_confirmation"
+                           class="block text-sm font-medium text-gray-700 mb-2">
                         Confirm Password
                     </label>
-                    <input type="password"
-                           id="password_confirmation"
-                           name="password_confirmation"
-                           placeholder="Confirm your password"
-                           required>
+
+                    <input
+                        type="password"
+                        id="password_confirmation"
+                        name="password_confirmation"
+                        placeholder="Confirm your password"
+                        class="block w-full bg-white border border-gray-300 rounded-md px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                        required
+                    >
+
                 </div>
 
-                <button type="submit" class="auth-button">
-                    Create Account
+                <!-- Register Button -->
+                <button
+                    type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-md font-medium cursor-pointer mt-2"
+                >
+                    Register
                 </button>
 
             </form>
 
-            <p class="auth-footer">
+            <!-- Login Link -->
+            <p class="text-center text-sm text-gray-500 mt-6">
+
                 Already have an account?
-                <a href="{{ route('login') }}">Login</a>
+
+                <a href="{{ route('login') }}"
+                   class="text-blue-600 hover:text-blue-800 hover:underline font-medium">
+                    Login
+                </a>
+
             </p>
 
         </div>
+
     </div>
 
 </x-layouts.app>
